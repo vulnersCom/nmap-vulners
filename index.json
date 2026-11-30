@@ -1,0 +1,19 @@
+{
+ "catalogs": {
+  "fingerprints": {
+   "entries": 723,
+   "file": "fingerprints.json"
+  },
+  "paths": {
+   "entries": 960,
+   "file": "paths.json"
+  },
+  "probes": {
+   "entries": 6,
+   "file": "probes.json"
+  }
+ },
+ "generated": "2026-11-30T04:11:32Z",
+ "schema": 1,
+ "serial": 16
+}
