@@ -39,6 +39,7 @@
   "/themes/",
   "/welcome",
   "/-/media/doo-doo.ashx",
+  "/-/static/ui-options.js",
   "/.pomerium/index.js",
   "/.redmine-cli",
   "/.well-known/ai-plugin.json",

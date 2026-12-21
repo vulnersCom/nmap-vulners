@@ -737,10 +737,10 @@
    "anchor": "bootstrap",
    "channel": "script",
    "example": {
-    "subject": "bootstrapq7777777q.min.js",
-    "version": "7777777"
+    "subject": "bootstrapq7.7.7q.min.js",
+    "version": "7.7.7"
    },
-   "regex": "[bB][oO][oO][tT][sS][tT][rR][aA][pP][^>]-(%d%d*)[^>]-%.[jJ][sS]",
+   "regex": "[bB][oO][oO][tT][sS][tT][rR][aA][pP][^>]-(%d%d*%.%d%d*%.%d%d*)[^>]-%.[jJ][sS]",
    "source": "wappalyzer:Bootstrap/scriptSrc"
   },
   "Bootstrap, script_1": {
@@ -748,76 +748,10 @@
    "anchor": "bootstrap",
    "channel": "script",
    "example": {
-    "subject": "bootstrapq7777777q.min.js",
-    "version": "7777777"
+    "subject": "bootstrapq7.7.7q.min.js",
+    "version": "7.7.7"
    },
-   "regex": "[bB][oO][oO][tT][sS][tT][rR][aA][pP][^>]-(%d%d*)[^>]-%.[mM][iI][nN]%.[jJ][sS]",
-   "source": "wappalyzer:Bootstrap/scriptSrc"
-  },
-  "Bootstrap, script_2": {
-   "alias": "cpe:/a:getbootstrap:bootstrap",
-   "anchor": "bootstrap",
-   "channel": "script",
-   "example": {
-    "subject": "bootstrapq7777777q.min.js",
-    "version": "7777777"
-   },
-   "regex": "[bB][oO][oO][tT][sS][tT][rR][aA][pP][^>]-(%d%d*[^\r\n]%d%d*)[^>]-%.[jJ][sS]",
-   "source": "wappalyzer:Bootstrap/scriptSrc"
-  },
-  "Bootstrap, script_3": {
-   "alias": "cpe:/a:getbootstrap:bootstrap",
-   "anchor": "bootstrap",
-   "channel": "script",
-   "example": {
-    "subject": "bootstrapq7777777q.min.js",
-    "version": "7777777"
-   },
-   "regex": "[bB][oO][oO][tT][sS][tT][rR][aA][pP][^>]-(%d%d*[^\r\n]%d%d*)[^>]-%.[mM][iI][nN]%.[jJ][sS]",
-   "source": "wappalyzer:Bootstrap/scriptSrc"
-  },
-  "Bootstrap, script_4": {
-   "alias": "cpe:/a:getbootstrap:bootstrap",
-   "anchor": "bootstrap",
-   "channel": "script",
-   "example": {
-    "subject": "bootstrapq7777777q.min.js",
-    "version": "7777777"
-   },
-   "regex": "[bB][oO][oO][tT][sS][tT][rR][aA][pP][^>]-(%d%d*[^\r\n]%d%d*[^\r\n]%d%d*)[^>]-%.[jJ][sS]",
-   "source": "wappalyzer:Bootstrap/scriptSrc"
-  },
-  "Bootstrap, script_5": {
-   "alias": "cpe:/a:getbootstrap:bootstrap",
-   "anchor": "bootstrap",
-   "channel": "script",
-   "example": {
-    "subject": "bootstrapq7777777q.min.js",
-    "version": "7777777"
-   },
-   "regex": "[bB][oO][oO][tT][sS][tT][rR][aA][pP][^>]-(%d%d*[^\r\n]%d%d*[^\r\n]%d%d*)[^>]-%.[mM][iI][nN]%.[jJ][sS]",
-   "source": "wappalyzer:Bootstrap/scriptSrc"
-  },
-  "Bootstrap, script_6": {
-   "alias": "cpe:/a:getbootstrap:bootstrap",
-   "anchor": "bootstrap",
-   "channel": "script",
-   "example": {
-    "subject": "bootstrapq7777777q.min.js",
-    "version": "7777777"
-   },
-   "regex": "[bB][oO][oO][tT][sS][tT][rR][aA][pP][^>]-([0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]*)[^>]-%.[jJ][sS]",
-   "source": "wappalyzer:Bootstrap/scriptSrc"
-  },
-  "Bootstrap, script_7": {
-   "alias": "cpe:/a:getbootstrap:bootstrap",
-   "anchor": "bootstrap",
-   "channel": "script",
-   "example": {
-    "subject": "bootstrapq7777777q.min.js",
-    "version": "7777777"
-   },
-   "regex": "[bB][oO][oO][tT][sS][tT][rR][aA][pP][^>]-([0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]*)[^>]-%.[mM][iI][nN]%.[jJ][sS]",
+   "regex": "[bB][oO][oO][tT][sS][tT][rR][aA][pP][^>]-(%d%d*%.%d%d*%.%d%d*)[^>]-%.[mM][iI][nN]%.[jJ][sS]",
    "source": "wappalyzer:Bootstrap/scriptSrc"
   },
   "Bugzilla, body": {
@@ -1576,6 +1510,17 @@
     "version": "7"
    },
    "regex": "/[fF][iI][rR][eE][bB][aA][sS][eE][jJ][sS]/([%d.][%d.]*)/[fF][iI][rR][eE][bB][aA][sS][eE]",
+   "source": "wappalyzer:Firebase/scriptSrc"
+  },
+  "Firebase, script_2": {
+   "alias": "cpe:/a:google:firebase_cloud_messaging",
+   "anchor": "gstatic.com/firebasejs/",
+   "channel": "script",
+   "example": {
+    "subject": "gstatic.com/firebasejs/7/",
+    "version": "7"
+   },
+   "regex": "[gG][sS][tT][aA][tT][iI][cC]%.[cC][oO][mM]/[fF][iI][rR][eE][bB][aA][sS][eE][jJ][sS]/([%d.][%d.]*)/",
    "source": "wappalyzer:Firebase/scriptSrc"
   },
   "FlashCom, raw": {
