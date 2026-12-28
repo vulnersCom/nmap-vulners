@@ -5,7 +5,7 @@
    "file": "fingerprints.json"
   },
   "paths": {
-   "entries": 962,
+   "entries": 982,
    "file": "paths.json"
   },
   "probes": {
@@ -13,7 +13,7 @@
    "file": "probes.json"
   }
  },
- "generated": "2026-12-21T04:04:50Z",
+ "generated": "2026-12-28T04:05:19Z",
  "schema": 1,
- "serial": 18
+ "serial": 19
 }
