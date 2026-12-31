@@ -709,6 +709,10 @@ local function discover_key(named_file)
       return nil, nil,
         "the vulners.api_key argument contains a control character"
     end
+    -- nmap copies its own command line into -oX, so a key passed this way
+    -- lands in the report. Warn the operator once per scan.
+    stdnse.verbose1("vulners: API key passed via --script-args will appear in "
+      .. "nmap output; prefer vulners.api_key_file or VULNERS_API_KEY")
     return key, "script argument"
   end
 
@@ -1480,14 +1484,24 @@ local function audit_smart(strings)
     local kind, result = envelope(response)
 
     -- record_wallet already added the header's cost, so the reservation comes
-    -- off when the service told us what it really charged. With no header the
-    -- reservation stands: billing is per item, so the batch size is the honest
-    -- estimate, and without it vulners.max_items would be an inert number.
-    if billed_cost(response) then
+    -- off when the service told us what it really charged. If the request
+    -- failed entirely (transport error, no 200), refund the reservation: a
+    -- call that never reached the service must not burn credits.
+    if response == nil or response.status ~= 200 then
+      shared.spent = shared.spent - #batch
+    elseif billed_cost(response) then
       shared.spent = shared.spent - #batch
     end
 
     if kind ~= "v4" then
+      -- The service did not answer in the v4 envelope, so remember every
+      -- string in this batch as "answered nothing" to avoid re-billing them
+      -- on the next port.
+      for _, text in ipairs(batch) do
+        if shared.billed[text] == nil then
+          shared.billed[text] = false
+        end
+      end
       break
     end
 
@@ -1541,12 +1555,21 @@ end
 -- --------------------------------------------------------------- 7. Model
 
 --; Merge what enrichment knows into a discovered row.
+--
+-- The row can come straight from the scan-wide lookup cache
+-- (shared.lookups), so copy it before writing enrichment fields. Mutating the
+-- cached object would pollute every later host that reuses the same entry.
 local function enrich_row(row)
   local document = state().docs[row.id]
   -- false means "asked, and the service holds nothing" - an answer, not a gap.
   if not document or document == false then
     return row
   end
+  local copy = {}
+  for key, value in pairs(row) do
+    copy[key] = value
+  end
+  row = copy
   row.title = document.title
   row.href = document.href
   row.published = document.published
@@ -2089,9 +2112,9 @@ local function read_probes(payload)
         -- prevent.
         --
         -- A detector reports presence, so it needs no capture and no shipped
-        -- one has any; nil says the count is not what is being checked here.
+        -- one has any; zero captures is required here.
         if type(rule) == "table" and usable_channel(rule.channel)
-            and usable_pattern(rule.regex) then
+            and usable_pattern(rule.regex, 0) then
           detect[#detect + 1] = rule.channel
           detect[#detect + 1] = type(rule.anchor) == "string"
             and rule.anchor:lower() or ""
@@ -4124,8 +4147,8 @@ local function port_action(host, port)
 
   for _, key in ipairs(order) do
     local rows = groups[key].rows
-    for _, row in ipairs(rows) do
-      enrich_row(row)
+    for index, row in ipairs(rows) do
+      rows[index] = enrich_row(row)
     end
     attribute_exploits(rows)
     rows = apply_mincvss(rows, cfg.mincvss)
